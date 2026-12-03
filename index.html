@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aktie der Woche: Take-Two</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sachlich wie ein Zeitungs-Grafikdesk, ehrlich statt Hype
+   IDEA: eine U-Bahn-Linie – der Kurs als Linie, die sich an der heutigen Station in drei Zukunftsäste teilt
+   PICTURE: Szenario-Fächer (Bär / Basis / Bulle) ab dem heutigen Kurs, mit 50- und 200-Tage-Linie als Stationen
+   COLOUR and TYPE: Weiß, Linienfarben Rot/Blau/Amber/Grün, Schwarz; Nacht #0e1116; Figtree 800 + Figtree
+   LAYOUT: Fazit und Kennzahlen oben, dann Prognose, dann die 7 Prüfpunkte als Stationen einer Linie */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111,#eef0f3);--mut:light-dark(#5a5f66,#9aa3ad);--line:light-dark(#e4e6ea,#262b33);--card:light-dark(#f6f7f9,#161a21);
+--red:#e6261f;--blue:#0a5cff;--amb:#ffb400;--grn:#00a05a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(30px,6vw,48px);line-height:1.05;margin:6px 0 12px;text-wrap:balance}
+h2{font-weight:800;font-size:24px;line-height:1.15;margin:0 0 12px;text-wrap:balance}
+.meta{color:var(--mut);font-size:14px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px;align-items:start}
+.price{font-weight:800;font-size:clamp(36px,7vw,56px);line-height:1}
+.chg{font-weight:600;color:var(--red)}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.kpi{background:var(--card);border-radius:12px;padding:12px 14px}
+.kpi b{display:block;font-size:20px;white-space:nowrap}.kpi span{font-size:13px;color:var(--mut)}
+.fig{position:relative;min-height:340px;background:var(--card);border-radius:16px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;margin-top:10px}
+.legend i{display:inline-block;width:18px;height:6px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.sc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.sc div{border-top:6px solid;padding:12px 0 0}
+.sc b{font-size:22px;white-space:nowrap}.sc p{margin:6px 0 0;font-size:15px}
+.stations{position:relative;margin-top:8px;padding-left:34px}
+.stations::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:6px;border-radius:3px;background:var(--blue)}
+.st{position:relative;padding:0 0 26px}
+.st::before{content:"";position:absolute;left:-30px;top:4px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:5px solid var(--blue)}
+.st h3{margin:0 0 6px;font-size:19px;font-weight:800}
+.st p,.st ul{margin:0 0 8px}.st ul{padding-left:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.bull{border-left:6px solid var(--grn);padding-left:14px}.bear{border-left:6px solid var(--red);padding-left:14px}
+.verdict{background:var(--amb);color:#111;border-radius:14px;padding:16px 18px;font-size:17px}
+.note{font-size:13px;color:var(--mut)}
+a{color:var(--blue)}
+.src li{font-size:14px;margin-bottom:4px;overflow-wrap:anywhere}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.two,.sc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.grow{animation:g 1.2s ease-out both}@keyframes g{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="meta">Aktie der Woche · KW 49 · Stand 3. Dezember 2026</div>
+  <h1>Take-Two Interactive: GTA VI ist draußen – jetzt muss es sich in Zahlen zeigen</h1>
+  <div class="hero">
+    <div>
+      <div class="meta">TTWO · Nasdaq · Kurs 3.12.2026 (verzögert)</div>
+      <div class="price">229,20 $</div>
+      <div><span class="chg">−4,6 % heute</span> <span class="meta">· ≈ 199 €</span></div>
+      <div class="kpis">
+        <div class="kpi"><b>≈ 285–297 $</b><span>Analysten-Kursziel Ø (≈ 248–258 €)</span></div>
+        <div class="kpi"><b>+24–30 %</b><span>Abstand zum Ø-Kursziel</span></div>
+        <div class="kpi"><b>~30</b><span>Forward-KGV (Kurs ÷ erwarteter Gewinn)</span></div>
+        <div class="kpi"><b>184–266 $</b><span>52-Wochen-Spanne</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="fig" id="fig"><svg id="s" role="img" aria-label="Szenario-Prognose für 12 Monate"></svg></div>
+      <div class="legend">
+        <span><i style="background:var(--grn)"></i>Bulle 305 $</span>
+        <span><i style="background:var(--blue)"></i>Basis 260 $</span>
+        <span><i style="background:var(--red)"></i>Bär 185 $</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="verdict"><b>Fazit:</b> Take-Two hat mit GTA VI (Start 19.11.2026) den größten Spielestart seit Jahren hingelegt, und fast alle Analysten haben ihre Kursziele erhöht. Die Aktie liegt über der 50- und 200-Tage-Linie, also kein Abwärtstrend – ein Einstieg würde deine Regeln nicht verletzen. Sie ist aber nicht billig (KGV ~30), und nach dem Launch droht „Gewinnmitnahme-Müdigkeit“, wie der Rückgang heute zeigt. Spannend als Satellit <i>außerhalb</i> von KI/Halbleitern – kein Muss, und kein Kaufbefehl.</div>
+</section>
+
+<section class="band">
+  <h2>Prognose: drei Szenarien für die nächsten 12 Monate</h2>
+  <div class="sc">
+    <div style="border-color:var(--grn)"><b>305 $ · ≈ 265 €</b><div class="meta">Bulle · +33 %</div><p>GTA VI verkauft weiter stark (Oppenheimer: 66 Mio. Kopien im GJ 2027), GTA Online und PC-Version kommen gut an. Entspricht dem höchsten Analystenziel (Piper Sandler).</p></div>
+    <div style="border-color:var(--blue)"><b>260 $ · ≈ 226 €</b><div class="meta">Basis · +13 %</div><p>Prognose 8,0–8,2 Mrd. $ Net Bookings wird erreicht, Kurs nähert sich dem alten Hoch (266 $), bleibt aber unter dem Ø-Kursziel.</p></div>
+    <div style="border-color:var(--red)"><b>185 $ · ≈ 161 €</b><div class="meta">Bär · −19 %</div><p>Nach dem Launch flacht das Interesse ab, Online-Umsätze wachsen langsamer, die hohe Bewertung schrumpft. Zurück ans 52-Wochen-Tief.</p></div>
+  </div>
+  <p class="note">Die drei Szenarien sind eigene, vereinfachte Einschätzungen auf Basis der Analystenziele und der Kursspanne – keine Vorhersage. Euro-Werte grob umgerechnet mit 1 € ≈ 1,15 $.</p>
+</section>
+
+<section class="band">
+  <h2>Die 7-Punkte-Prüfliste</h2>
+  <div class="stations">
+    <div class="st"><h3>1 · Was macht die Firma?</h3>
+      <p>Take-Two ist ein US-Spielekonzern: Rockstar Games (Grand Theft Auto, Red Dead Redemption), 2K (NBA 2K, Borderlands, Civilization) und Zynga (Handyspiele). 81 % der Einnahmen kommen inzwischen aus „wiederkehrenden Ausgaben“ – also Käufe in laufenden Spielen statt einmaliger Verkäufe.</p></div>
+
+    <div class="st"><h3>2 · Zahlen und Trend</h3>
+      <table><thead><tr><th>Q2 GJ 2027 (bis 30.9.2026)</th><th class="n">Wert</th><th>Einordnung</th></tr></thead><tbody>
+        <tr><td>Net Bookings (Buchungen)</td><td class="n">1,60 Mrd. $</td><td>−18 % ggü. Vorjahr – vor dem GTA-Start erwartbar</td></tr>
+        <tr><td>Umsatz (GAAP)</td><td class="n">1,50 Mrd. $</td><td>über eigener Prognose, je nach Quelle unter Analystenschätzung (1,58 Mrd.)</td></tr>
+        <tr><td>Ergebnis je Aktie</td><td class="n">−0,29 $</td><td>Verlust, aber kleiner als erwartet</td></tr>
+        <tr><td>Kurzfristige Schulden</td><td class="n">629 Mio. $</td><td>gestiegen von 30 Mio. $ – vor dem Launch aufgenommen</td></tr>
+        <tr><td>Jahresprognose Net Bookings</td><td class="n">8,0–8,2 Mrd. $</td><td>bestätigt – das wäre ein Rekordjahr</td></tr>
+      </tbody></table>
+      <p>GTA VI-Start: laut Wolfe Research 3,79 Mrd. $ Bruttoumsatz am ersten Tag, laut Alinea Analytics ~53 Mio. Kopien in der ersten Woche (Schätzungen, nicht vom Unternehmen). Free Cashflow (frei verfügbarer Geldzufluss) für das Quartal habe ich nicht verlässlich gefunden.</p></div>
+
+    <div class="st"><h3>3 · Bewertung</h3>
+      <p>Forward-KGV rund 29–31 (GuruFocus, Yahoo) – unter dem eigenen 5-Jahres-Median (~37), aber deutlich teurer als der Gesamtmarkt. Analysten fast geschlossen positiv:</p>
+      <table><tbody>
+        <tr><td>Piper Sandler</td><td class="n">305 $</td></tr><tr><td>Oppenheimer</td><td class="n">300 $</td></tr>
+        <tr><td>UBS</td><td class="n">295 $</td></tr><tr><td>Wolfe Research</td><td class="n">289 $</td></tr>
+        <tr><td>Goldman Sachs</td><td class="n">285 $</td></tr><tr><td>TD Cowen</td><td class="n">284 $</td></tr>
+        <tr><td>BTIG</td><td class="n">262 $</td></tr>
+      </tbody></table>
+      <p class="note">Konsens je nach Quelle 284–297 $ (S&amp;P Global, Stockanalysis: 288 $ aus 28 Analysten, Public.com). Eine einzelne Quelle meldet heute eine Abstufung auf „Neutral“ – unbestätigt.</p></div>
+
+    <div class="st"><h3>4 · Chartlage</h3>
+      <table><tbody>
+        <tr><td>Kurs</td><td class="n">229 $</td></tr>
+        <tr><td>200-Tage-Linie (langfristiger Trend)</td><td class="n">≈ 219 $</td></tr>
+        <tr><td>50-Tage-Linie (mittelfristiger Trend)</td><td class="n">≈ 210 $</td></tr>
+        <tr><td>Widerstand: 52-Wochen-Hoch</td><td class="n">266 $</td></tr>
+        <tr><td>Unterstützung: 52-Wochen-Tief</td><td class="n">184 $</td></tr>
+      </tbody></table>
+      <p>Der Kurs liegt über beiden Linien → kein Abwärtstrend. Die 200-Tage-Linie bei ~219 $ ist die wichtigste Marke: Fällt die Aktie darunter, wäre das ein Warnsignal.</p></div>
+
+    <div class="st"><h3>5 · Nächste Termine</h3>
+      <ul><li>Mögliche Ankündigung zu GTA VI Online / PC-Version (laut Analysten ein Kurstreiber)</li>
+      <li>Q3-Zahlen GJ 2027 – voraussichtlich Anfang Februar 2027 (noch nicht offiziell bestätigt). Das sind die ersten Zahlen mit GTA VI.</li></ul></div>
+
+    <div class="st"><h3>6 · Bull- und Bear-Case</h3>
+      <div class="two">
+        <div class="bull"><b>Dafür spricht</b><ul>
+          <li>Rekordstart von GTA VI, Kursziele steigen</li>
+          <li>Prognose 8+ Mrd. $ Buchungen = Rekordjahr</li>
+          <li>Hoher Anteil wiederkehrender Umsätze (GTA Online lief 10+ Jahre)</li>
+          <li>Kein KI-/Chip-Wert → streut dein Depot</li></ul></div>
+        <div class="bear"><b>Dagegen spricht</b><ul>
+          <li>KGV ~30: viel Erfolg schon eingepreist</li>
+          <li>„Sell the news“: nach dem Launch fehlt der nächste große Treiber</li>
+          <li>Hängt stark an einem einzigen Spiel</li>
+          <li>Schulden gestiegen, Quartal noch im Verlust</li></ul></div>
+      </div></div>
+
+    <div class="st"><h3>7 · Passt es zu deiner Strategie?</h3>
+      <ul>
+        <li><b>Core-Satellite:</b> nur als Satellit, innerhalb der max. 20 % Einzelwerte.</li>
+        <li><b>Klumpenrisiko:</b> Gaming statt KI/Halbleiter – reduziert das Klumpenrisiko eher.</li>
+        <li><b>Trend-Regel:</b> erfüllt (über 50- und 200-Tage-Linie). Ein Kauf jetzt verstößt nicht gegen deine Regeln.</li>
+        <li><b>Positionsgröße:</b> ab ~250 € (≈ 1 Aktie).</li>
+        <li><b>Signal zum Abwarten:</b> Wer vorsichtig ist, wartet, ob die 200-Tage-Linie (~219 $) nach dem heutigen Rücksetzer hält, oder auf die Q3-Zahlen im Februar.</li>
+      </ul></div>
+  </div>
+</section>
+
+<section class="band">
+  <h2>Quellen</h2>
+  <ul class="src">
+    <li><a href="https://www.sec.gov/Archives/edgar/data/946581/000162828026072175/ttwo2q27earningsrelease.htm">Take-Two Q2 GJ 2027 Ergebnisbericht (SEC, 9.11.2026)</a></li>
+    <li><a href="https://finance.yahoo.com/markets/stocks/articles/analysts-send-clear-message-ttwo-160428908.html">Yahoo Finance: Analysten nach dem GTA-VI-Start</a></li>
+    <li><a href="https://uk.investing.com/news/stock-market-news/taketwo-stock-price-target-raised-to-300-by-oppenheimer-on-gta-vi-strength-93CH-5008329">Investing.com: Oppenheimer hebt auf 300 $</a></li>
+    <li><a href="https://beinsure.com/news/take-two-ttwo-stock-price-forecast-gta-vi-launch-drives-wall-street-upside/">Beinsure: Kursziele und Verkaufsschätzungen</a></li>
+    <li><a href="https://stockanalysis.com/stocks/ttwo/forecast/">Stockanalysis: Konsens-Kursziel</a></li>
+    <li><a href="https://www.gurufocus.com/term/forward-pe-ratio/TTWO">GuruFocus: Forward-KGV</a></li>
+    <li><a href="https://baseballnewssource.com/2026/12/03/take-two-interactive-software-inc-ttwo-shares-newly-acquired-by-zacks-investment-management/11371845.html">MarketBeat-Meldung: 50/200-Tage-Linie, 52-Wochen-Spanne (3.12.2026)</a></li>
+    <li><a href="https://www.gurufocus.com/news/9237949/taketwo-ttwo-stock-is-down-54-today-without-company-news">GuruFocus: Kursrückgang 3.12.2026</a></li>
+    <li><a href="https://www.quiverquant.com/news/Take-Two+slips+as+investors+digest+post-launch+outlook+after+GTA+VI+debut">Quiver Quant: Gewinnmitnahmen nach GTA VI</a></li>
+    <li>Kurs: Alpha Vantage, 3.12.2026</li>
+  </ul>
+  <p class="note">Keine Anlageberatung. Alle Zahlen mit Datum und Quelle; einige Quellen widersprechen sich leicht (siehe Hinweise). Lernmaterial für die eigene Entscheidung.</p>
+</section>
+
+<script>
+{
+const s=document.getElementById('s');
+const P=[{v:305,c:'var(--grn)',t:'Bulle'},{v:260,c:'var(--blue)',t:'Basis'},{v:185,c:'var(--red)',t:'Bär'}];
+function draw(){
+  const W=s.clientWidth,H=s.clientHeight,small=W<520;
+  const L=small?44:56,R=small?64:84,T=20,B=34,lo=170,hi=320;
+  const y=v=>T+(hi-v)/(hi-lo)*(H-T-B), x0=L, xm=L+(W-L-R)*0.32, x1=W-R;
+  let g='';
+  for(const v of [180,220,260,300]){g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity=".12"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="currentColor" opacity=".6">${v} $</text>`}
+  g+=`<line x1="${L}" x2="${W-R}" y1="${y(219)}" y2="${y(219)}" stroke="var(--amb)" stroke-width="2" stroke-dasharray="6 5"/><text x="${L+4}" y="${y(219)+16}" font-size="12" fill="currentColor" opacity=".75">200-Tage-Linie 219 $</text>`;
+  g+=`<path d="M${x0},${y(212)} L${(x0+xm)/2},${y(240)} L${xm},${y(229.2)}" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
+  for(const p of P){const bx=xm+(x1-xm)*0.25;g+=`<path class="grow" stroke-dasharray="600" d="M${xm},${y(229.2)} L${bx},${y(229.2+(p.v-229.2)*0.25)} L${x1},${y(p.v)}" fill="none" stroke="${p.c}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${x1}" cy="${y(p.v)}" r="7" fill="var(--bg)" stroke="${p.c}" stroke-width="4"/><text x="${x1+12}" y="${y(p.v)+5}" font-size="13" font-weight="800" fill="currentColor">${p.v} $</text>`}
+  g+=`<circle cx="${xm}" cy="${y(229.2)}" r="9" fill="var(--bg)" stroke="currentColor" stroke-width="5"/><text x="${xm}" y="${y(229.2)-16}" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor">heute 229 $</text>`;
+  g+=`<text x="${x0}" y="${H-10}" font-size="12" fill="currentColor" opacity=".6">${small?'Nov':'November'}</text><text x="${x1}" y="${H-10}" text-anchor="end" font-size="12" fill="currentColor" opacity=".6">${small?'Dez 27':'Dezember 2027'}</text>`;
+  s.innerHTML=g;
+}
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
